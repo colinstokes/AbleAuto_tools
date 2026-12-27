@@ -17,7 +17,7 @@ for l in P["lines"]:
     out[a, o].append((b, i))
 
 song = dict(is_playing=0, record_mode=0, metronome=0)
-t1, t2 = dict(name="Cello", solo=0, arm=0, mute=0), dict(name="Main", mute=0)
+t1, t2 = dict(name="Cello", solo=0, arm=0, mute=0), dict(name="Main")
 world = {"live_set": song, "live_set view selected_track": t1}
 state, calls, lamps, timers = collections.defaultdict(dict), [], {}, []
 
@@ -46,9 +46,9 @@ def recv(n, i, v):
     elif k == "deferlow": send(n, 0, v)
     elif k == "prepend": send(n, 0, t[1:] + v)
     elif k == "route":
-        assert v[0] == t[1]; send(n, 0, v[1:])
+        assert v[0] in t[1:]; send(n, t[1:].index(v[0]), v[1:])
     elif k == "sel":
-        x = str(int(v[0])); send(n, t[1:].index(x), ["bang"])
+        x = str(int(v[0])); send(n, *((t[1:].index(x), ["bang"]) if x in t[1:] else (len(t) - 1, v)))
     elif k == "==": send(n, 0, [int(v[0] == int(t[1]))])
     elif k == "live.observer":
         assert i == 1; s["obj"] = v[0]
@@ -75,11 +75,14 @@ for name, a, b in [("Play Stop", "start_playing", "stop_playing"), ("Continue", 
                    *[(n, f"set {p} 1", f"set {p} 0") for n, p in
                      [("Record", "record_mode"), ("Metronome", "metronome"), ("Solo", "solo"), ("Arm", "arm"), ("Mute", "mute")]]]:
     assert (press(name), press(name)) == ([a], [b]), name
+song["is_playing"] = 1; assert press("Record") == ["set record_mode 1"]
+assert press("Record") == ["set record_mode 0", "stop_playing"], "stopping a recording must stop playback"
+assert song["is_playing"] == 0
 song["metronome"] = 1; assert press("Metronome") == ["set metronome 0"], "must follow changes made in Live"
 press("Solo"); assert t1["solo"] == 1
 world["live_set view selected_track"] = t2
 path = next(n for n, s in state.items() if s.get("path") == "live_set view selected_track"); send(path, 1, [t2])
-assert press("Solo") == [] and press("Arm") == [] and press("Mute") == ["set mute 1"]
-assert t1["solo"] == 1 and sum(l[0] != "0.28" for l in lamps.values()) == 1
+assert press("Solo") == [] and press("Arm") == [] and press("Mute") == []
+assert t1["solo"] == 1 and sum(l[0] != "0.28" for l in lamps.values()) == 0
 assert not [b for b in B.values() if "node.script" in b.get("text", "") or b.get("text", "").startswith("js")]
 print("ok: file layout, wiring, start-up guard, all 7 buttons, track switching, no helper process")

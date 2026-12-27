@@ -10,10 +10,15 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / "devices/PedalTransport/P
 W, H = 332.0, 169.0
 DARK, PANEL, WHITE, DIM = [.10, .11, .14, 1.], [.17, .18, .22, 1.], [.93, .94, .96, 1.], [.60, .63, .70, 1.]
 boxes, lines = [], []
+count = 0
 
 
 def box(maxclass, nin, nout, text=None, **kw):
-    oid = f"obj-{len(boxes) + 1}"
+    global count
+    oid = kw.pop("oid", None)          # later additions name themselves, so the buttons keep their ids
+    if oid is None:
+        count += 1
+        oid = f"obj-{count}"
     b = dict(id=oid, maxclass=maxclass, numinlets=nin, numoutlets=nout,
              patching_rect=[30. + 170 * (len(boxes) % 8), 200. + 30 * (len(boxes) // 8), 160., 22.])
     if nout: b["outlettype"] = [""] * nout
@@ -24,7 +29,7 @@ def box(maxclass, nin, nout, text=None, **kw):
 
 
 def obj(text, nin, nout, **kw): return box("newobj", nin, nout, text, **kw)
-def msg(text): return box("message", 2, 1, text)
+def msg(text, **kw): return box("message", 2, 1, text, **kw)
 def wire(a, o, b, i=0): lines.append({"patchline": {"source": [a, o], "destination": [b, i]}})
 def shown(*r): return dict(presentation=1, presentation_rect=[float(x) for x in r])
 
@@ -58,7 +63,7 @@ label("SELECTED TRACK", (10, 97, 74, 16), DIM, 8.)
 wire(newtrack, 0, name_obs, 1); wire(name_obs, 0, name_set); wire(name_set, 0, name_lbl)
 
 
-def button(name, text, prop, rect, rgb, on_track=False, action=None, lamp=True):
+def button(name, text, prop, rect, rgb, on_track=False, action=None, lamp=True, stop_after=False):
     x, y, w, h = rect
     src = (newtrack, 0) if on_track else (song, 1)
     # Both states look the same: the lamp shows Live's real state.
@@ -72,12 +77,19 @@ def button(name, text, prop, rect, rgb, on_track=False, action=None, lamp=True):
                 parameter_modmode=0, parameter_type=2)),
             **shown(x, y, w, h - 8))
     gate, bang, later = obj("gate", 2, 1), obj("t b", 1, 1), obj("deferlow", 1, 1)
-    ask, live, reply = msg(f"get {prop}"), obj("live.object", 2, 1), obj(f"route {prop}", 2, 2)
+    ask, live, reply = msg(f"get {prop}"), obj("live.object", 2, 1), obj("route record_mode is_playing", 3, 3) if stop_after else obj(f"route {prop}", 2, 2)
     wire(opened, 0, gate, 0); wire(b, 0, gate, 1); wire(gate, 0, bang); wire(bang, 0, later)
     wire(later, 0, ask); wire(ask, 0, live); wire(src[0], src[1], live, 1); wire(live, 0, reply)
     if action:                         # stopped -> action, playing -> stop
         pick, go, stop = obj("sel 0 1", 3, 3), msg(f"call {action}"), msg("call stop_playing")
         wire(reply, 0, pick); wire(pick, 0, go); wire(pick, 1, stop); wire(go, 0, live); wire(stop, 0, live)
+    elif stop_after:                   # off -> on; on -> off, then stop if Live is playing
+        pick, on, off_seq = obj("sel 0 1", 3, 3), msg(f"set {prop} 1"), obj("t b b", 1, 2, oid="obj-201")
+        off, ask_play = msg(f"set {prop} 0", oid="obj-202"), msg("get is_playing", oid="obj-203")
+        playing, stop = obj("sel 1", 2, 2, oid="obj-204"), msg("call stop_playing", oid="obj-205")
+        wire(reply, 0, pick); wire(pick, 0, on); wire(on, 0, live); wire(pick, 1, off_seq)
+        wire(off_seq, 1, off); wire(off, 0, live); wire(off_seq, 0, ask_play); wire(ask_play, 0, live)
+        wire(reply, 1, playing); wire(playing, 0, stop); wire(stop, 0, live)
     else:                              # flip whatever Live reports now
         flip, put = obj("== 0", 2, 1), msg(f"set {prop} $1")
         wire(reply, 0, flip); wire(flip, 0, put); wire(put, 0, live)
@@ -94,7 +106,7 @@ def button(name, text, prop, rect, rgb, on_track=False, action=None, lamp=True):
 GREEN, RED, BLUE, AMBER = (.30, .85, .45), (.95, .28, .28), (.35, .65, 1.), (1., .72, .20)
 button("Play Stop", "Play / Stop", "is_playing", (10, 30, 72, 58), GREEN, action="start_playing")
 button("Continue", "Continue", "is_playing", (90, 30, 72, 58), GREEN, action="continue_playing", lamp=False)
-button("Record", "Record", "record_mode", (170, 30, 72, 58), RED)
+button("Record", "Record", "record_mode", (170, 30, 72, 58), RED, stop_after=True)
 button("Metronome", "Metronome", "metronome", (250, 30, 72, 58), AMBER)
 button("Solo", "Solo", "solo", (90, 98, 72, 58), BLUE, True)
 button("Arm", "Arm", "arm", (170, 98, 72, 58), RED, True)

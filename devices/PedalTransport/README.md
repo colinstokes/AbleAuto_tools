@@ -8,7 +8,7 @@ A Max for Live audio effect for the Main track. Audio passes straight through. I
 | --- | --- |
 | Play / Stop | Starts from the insert marker, or stops if Live is playing |
 | Continue | Carries on from where Live stopped, or stops if Live is playing |
-| Record | Turns Arrangement Record on or off |
+| Record | Turns Arrangement Record on. Pressing it again turns recording off and stops playback |
 | Metronome | Turns the metronome on or off |
 | Solo, Arm, Mute | Switches that setting on the selected track |
 
@@ -23,7 +23,7 @@ The strip under each button shows Live's real state, including changes made with
 ## Notes
 
 - Set these switches to send **Notes**, not CCs. A CC that sends 127 on press and 0 on release would act twice.
-- Solo, Arm and Mute follow the selected track. Solo and Arm do nothing while Main is selected, and Arm does nothing on tracks that can't be armed.
+- Solo, Arm and Mute follow the selected track. They do nothing while Main is selected, and Arm does nothing on tracks that can't be armed.
 - Solo doesn't clear other solos.
 - Don't map one switch to both this and another play/stop device. The two would cancel out.
 - Undo may be able to replay a button press, because Live can record mapped button changes in its undo history. Test this before relying on it.

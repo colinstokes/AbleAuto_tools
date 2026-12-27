@@ -1,6 +1,6 @@
 # MIDI Captain STD setup for Ableton Live
 
-Status: ModKeys is tested in Live. PedalTransport is new and not yet tested there.
+Status: ModKeys is tested in Live. PedalTransport's first version worked there; its newer Record behavior is not yet confirmed.
 
 The pedal connects over USB as "Feather RP2040". macOS sees both a MIDI device and a keyboard, so some switches can send keystrokes with no helper app.
 

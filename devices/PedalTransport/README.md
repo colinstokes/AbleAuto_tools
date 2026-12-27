@@ -1,6 +1,6 @@
 # PedalTransport: pedal control for Live's transport and selected track
 
-**Status: untested in Live.** Its file structure and button logic have only been checked outside Live.
+**Status:** The first version was tried in Live 12.4.17 on 2026-12-27 with no problems reported. The later change that makes Record stop playback has only been checked outside Live.
 
 A Max for Live audio effect for the Main track. Audio passes straight through. It uses only Live's own API, so it has no script file and no helper process.
 
@@ -26,7 +26,7 @@ The strip under each button shows Live's real state, including changes made with
 - Solo, Arm and Mute follow the selected track. They do nothing while Main is selected, and Arm does nothing on tracks that can't be armed.
 - Solo doesn't clear other solos.
 - Don't map one switch to both this and another play/stop device. The two would cancel out.
-- Undo may be able to replay a button press, because Live can record mapped button changes in its undo history. Test this before relying on it.
+- Live may record mapped button changes in its undo history, so undo could replay a press. No problem was reported in the first test.
 
 ## Changing it
 

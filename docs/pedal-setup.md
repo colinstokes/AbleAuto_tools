@@ -13,6 +13,8 @@ The pedal connects over USB as "Feather RP2040". macOS sees both a MIDI device a
 | Mute | Note 28 | PedalTransport | Changed from Program Change 14, not yet confirmed |
 | Play/Stop, Continue, Record, Metronome | Not recorded | PedalTransport | Worked in the first test |
 
+Clear older mappings of the same notes in the set first. Live can drive two controls from one switch, and two on/off buttons for the same function cancel out. Check Live's own Record and Metronome buttons as well as other devices.
+
 Live's MIDI mapping learns whatever each switch sends, but it can't map Program Change messages.
 
 Cmd and Shift use CCs with 127 on press and 0 on release. With notes, Live flips a mapped button on each press instead of holding it.

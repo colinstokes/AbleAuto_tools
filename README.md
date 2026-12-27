@@ -1,0 +1,22 @@
+# AbleAuto_tools
+
+Tools for controlling Ableton Live hands-free from a MIDI foot pedal on macOS. Developed with a PaintAudio MIDI Captain STD (10 switches).
+
+## Devices
+
+These are Max for Live devices, so they need Live Suite or Max for Live.
+
+| Device | What it does |
+| --- | --- |
+| [ModKeys](devices/ModKeys/) | Two mappable buttons that hold Cmd and Shift. Sits on the master track. |
+| [KeyPedal](devices/KeyPedal/) | Turns two pedals into modifier keys or shortcuts, with hold, toggle and tap modes. |
+
+Each folder has its own install notes. Keep each `.amxd` next to its `.js` file.
+
+## Known issue in older copies
+
+Early builds left `osascript` helpers running at 100% CPU after Live closed. The helper tested `d.length === 0`, but macOS's JavaScript scripting returns the length as text, so the test never matched. The versions here use `+d.length ===0`.
+
+A frozen `.amxd` carries its own copy of the script, so replacing the `.js` file does not fix it. Replace the `.amxd` as well.
+
+The fix was tested by running the KeyPedal helper outside Live. It has not yet been tested inside Live.

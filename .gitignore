@@ -1,0 +1,6 @@
+.DS_Store
+.claude/
+*.als
+Backup/
+*.zip
+node_modules/

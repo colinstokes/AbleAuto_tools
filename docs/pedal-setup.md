@@ -20,6 +20,13 @@ Cmd and Shift use CCs with 127 on press and 0 on release. With notes, Live flips
 
 For Space, PaintAudio's [Super Mode manual](https://cdn.shopify.com/s/files/1/0656/8312/8548/files/Super_Mode_V1.2.en.pdf) gives this format: `short_dw1 = [-][HID][-][Space]`. It has not been tried on this pedal yet. The manual does not show how to hold a modifier on its own, which is why ModKeys is still needed.
 
+## Which track each device goes on
+
+| Device | Type | Where it goes |
+| --- | --- | --- |
+| ModKeys | Audio effect | Main track, or any audio track |
+| KeyPedal | MIDI effect | A MIDI track only. Live won't accept it on the Main track. |
+
 ## Testing ModKeys
 
 1. Open a new Live set and drag `devices/ModKeys/ModKeys.amxd` from Finder onto the Main track. Its status line should read **Ready**.

@@ -8,8 +8,8 @@ These are Max for Live devices, so they need Live Suite or Max for Live.
 
 | Device | What it does |
 | --- | --- |
-| [ModKeys](devices/ModKeys/) | Two mappable buttons that hold Cmd and Shift. Sits on the master track. |
-| [KeyPedal](devices/KeyPedal/) | Turns two pedals into modifier keys or shortcuts, with hold, toggle and tap modes. |
+| [ModKeys](devices/ModKeys/) | Two mappable buttons that hold Cmd and Shift. Audio effect for the Main track. |
+| [KeyPedal](devices/KeyPedal/) | MIDI effect for a MIDI track. Turns two pedals into modifier keys or shortcuts, with hold, toggle and tap modes. |
 
 Each folder has its own install notes. Keep each `.amxd` next to its `.js` file.
 

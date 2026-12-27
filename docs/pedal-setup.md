@@ -10,7 +10,7 @@ The pedal connects over USB as "Feather RP2040". macOS sees both a MIDI device a
 | Shift (hold) | CC 64 or 65 | ModKeys | Works in Live |
 | Solo | Note 3 | PedalTransport | Clear Futility's SOLO mapping first |
 | Arm | Note 4 | PedalTransport | Works in Live |
-| Mute | Note 28 | PedalTransport | Changed from Program Change 14, not yet confirmed |
+| Mute | Note 28 | PedalTransport | Works in Live |
 | Play/Stop, Continue, Record, Metronome | Not recorded | PedalTransport | Worked in the first test |
 
 Clear older mappings of the same notes in the set first. Live can drive two controls from one switch, and two on/off buttons for the same function cancel out. Check Live's own Record and Metronome buttons as well as other devices.

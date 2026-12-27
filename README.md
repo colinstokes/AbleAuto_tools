@@ -13,6 +13,8 @@ These are Max for Live devices, so they need Live Suite or Max for Live.
 
 Each folder has its own install notes. Keep each `.amxd` next to its `.js` file.
 
+See [docs/pedal-setup.md](docs/pedal-setup.md) for the planned switch layout and test steps.
+
 ## Known issue in older copies
 
 Early builds left `osascript` helpers running at 100% CPU after Live closed. The helper tested `d.length === 0`, but macOS's JavaScript scripting returns the length as text, so the test never matched. The versions here use `+d.length ===0`.

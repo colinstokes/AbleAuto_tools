@@ -4,20 +4,16 @@ Status: ModKeys is tested in Live. PedalTransport's first version worked there; 
 
 The pedal connects over USB as "Feather RP2040". macOS sees both a MIDI device and a keyboard, so some switches can send keystrokes with no helper app.
 
-| Switch | Function | MIDI (channel 1) | Device |
+| Function | Sent by the pedal (channel 1) | Device | Checked |
 | --- | --- | --- | --- |
-| 1 | Record | Note 36 | PedalTransport |
-| 2 | Cmd (hold) | CC 65 | ModKeys |
-| 3 | Shift (hold) | CC 64 | ModKeys |
-| 4 | Play/Stop | Note 39 | PedalTransport |
-| 5 | Solo | Note 40 | PedalTransport |
-| 6 | Arm | Note 41 | PedalTransport |
-| 7 | Mute | Note 42 | PedalTransport |
-| 8 | Metronome | Note 43 | PedalTransport |
-| 9 | Continue | Note 44 | PedalTransport |
-| 10 | Spare | none | none |
+| Cmd (hold) | CC 64 or 65 | ModKeys | Works in Live |
+| Shift (hold) | CC 64 or 65 | ModKeys | Works in Live |
+| Solo | Note 3 | PedalTransport | Clear Futility's SOLO mapping first |
+| Arm | Note 4 | PedalTransport | Works in Live |
+| Mute | Note 28 | PedalTransport | Changed from Program Change 14, not yet confirmed |
+| Play/Stop, Continue, Record, Metronome | Not recorded | PedalTransport | Worked in the first test |
 
-The note numbers are a suggestion. Live's MIDI mapping learns whatever each switch sends.
+Live's MIDI mapping learns whatever each switch sends, but it can't map Program Change messages.
 
 Cmd and Shift use CCs with 127 on press and 0 on release. With notes, Live flips a mapped button on each press instead of holding it.
 

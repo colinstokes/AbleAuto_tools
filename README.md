@@ -9,7 +9,7 @@ These are Max for Live devices, so they need Live Suite or Max for Live.
 | Device | What it does |
 | --- | --- |
 | [ModKeys](devices/ModKeys/) | Two mappable buttons that hold Cmd and Shift. Audio effect for the Main track. |
-| [PedalTransport](devices/PedalTransport/) | Audio effect for the Main track. Play/stop, continue, record and metronome, plus solo, arm and mute for the selected track. First version tried in Live; the newer Record behavior is not yet confirmed there. |
+| [PedalTransport](devices/PedalTransport/) | Audio effect for the Main track. Play/stop, continue, record and metronome, plus solo, arm and mute for the selected track. Working in Live; see its notes for test status. |
 | [KeyPedal](devices/KeyPedal/) | MIDI effect for a MIDI track. Turns two pedals into modifier keys or shortcuts, with hold, toggle and tap modes. |
 
 Each folder has its own install notes. If a folder has a `.js` file, keep it next to the `.amxd`.

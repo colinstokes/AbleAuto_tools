@@ -1,17 +1,22 @@
 # MIDI Captain STD setup for Ableton Live
 
-Status: ModKeys is tested in Live. PedalTransport's first version worked there; its newer Record behavior is not yet confirmed.
+Status: ModKeys is tested in Live. PedalTransport works there with the mappings below.
 
 The pedal connects over USB as "Feather RP2040". macOS sees both a MIDI device and a keyboard, so some switches can send keystrokes with no helper app.
 
-| Function | Sent by the pedal (channel 1) | Device | Checked |
-| --- | --- | --- | --- |
-| Cmd (hold) | CC 64 or 65 | ModKeys | Works in Live |
-| Shift (hold) | CC 64 or 65 | ModKeys | Works in Live |
-| Solo | Note 3 | PedalTransport | Clear Futility's SOLO mapping first |
-| Arm | Note 4 | PedalTransport | Works in Live |
-| Mute | Note 28 | PedalTransport | Works in Live |
-| Play/Stop, Continue, Record, Metronome | Not recorded | PedalTransport | Worked in the first test |
+| Function | Sent by the pedal (channel 1) | Device |
+| --- | --- | --- |
+| Cmd (hold) | CC 64 | ModKeys |
+| Shift (hold) | CC 65 | ModKeys |
+| Play/Stop | Note 1 | PedalTransport |
+| Record | Note 0 | PedalTransport |
+| Metronome | Note 21 | PedalTransport |
+| Solo | Note 3 | PedalTransport |
+| Arm | Note 4 | PedalTransport |
+| Mute | Note 28 | PedalTransport |
+| Continue | Not mapped | PedalTransport |
+
+These are the mappings in the template saved on 2026-12-27.
 
 Clear older mappings of the same notes in the set first. Live can drive two controls from one switch, and two on/off buttons for the same function cancel out. Check Live's own Record and Metronome buttons as well as other devices.
 

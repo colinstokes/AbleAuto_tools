@@ -1,6 +1,6 @@
 # PedalTransport: pedal control for Live's transport and selected track
 
-**Status:** The first version was tried in Live 12.4.17 on 2026-12-27 with no problems reported. The later change that makes Record stop playback has only been checked outside Live.
+**Status:** The first version was tried in Live 12.4.17 on 2026-12-27 with no problems reported. On the same day the pedal setup, including Record stopping playback, was reported working in Live. The newest change, which keeps the last track when Main is selected, has not been separately confirmed there.
 
 A Max for Live audio effect for the Main track. Audio passes straight through. It uses only Live's own API, so it has no script file and no helper process.
 

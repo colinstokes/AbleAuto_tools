@@ -25,7 +25,8 @@ The strip under each button shows Live's real state, including changes made with
 - Set these switches to send **Notes**, not CCs. A CC that sends 127 on press and 0 on release would act twice.
 - Solo, Arm and Mute follow the selected track. The device shows that track's name. If Main is selected, they keep acting on the last other track, or on the first track if none has been selected yet. Arm does nothing on tracks that can't be armed.
 - Solo doesn't clear other solos.
-- Don't map one switch to both this and another play/stop device. The two would cancel out.
+- Map each switch to only one device per function. For example, if the same note drives Solo here and in Futility, the two cancel out.
+- Live can't MIDI-map Program Change messages, so a switch that sends PC won't work.
 - Live may record mapped button changes in its undo history, so undo could replay a press. No problem was reported in the first test.
 
 ## Changing it

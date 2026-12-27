@@ -48,18 +48,31 @@ label("PedalTransport", (10, 5, 150, 18), WHITE, 11.)
 # Start-up: find the song and the selected track, then open the button gates
 # last so values restored with the Live set can't start playback or recording.
 ready = obj("live.thisdevice", 1, 3)
-start = obj("t b b", 1, 2)
+start = obj("t b b b b b", 1, 5)      # runs right to left
 song, track = obj("live.path", 1, 3), obj("live.path", 1, 3)
 m_song, m_track = msg("path live_set"), msg("path live_set view selected_track")
 wait, opened = obj("delay 1500", 2, 1), msg("1")
-wire(ready, 0, start); wire(start, 1, m_song); wire(start, 1, m_track); wire(start, 0, wait)
+wire(ready, 0, start); wire(start, 4, m_song); wire(start, 1, m_track); wire(start, 0, wait)
 wire(m_song, 0, song); wire(m_track, 0, track); wire(wait, 0, opened)
 newtrack = obj("t l b", 1, 2)          # clear the lamps, then pass on the new id
-wire(track, 1, newtrack)
+
+# Clicking this device selects Main, which has no solo, arm or mute. So skip
+# Main and keep the last ordinary track. Until one is selected, use the first.
+main, first = obj("live.path", 1, 3, oid="obj-210"), obj("live.path", 1, 3, oid="obj-211")
+m_main = msg("path live_set master_track", oid="obj-212")
+m_first = msg("path live_set tracks 0", oid="obj-213")
+main_id, sel_id = obj("route id", 2, 2, oid="obj-214"), obj("route id", 2, 2, oid="obj-215")
+split = obj("t i i", 1, 2, oid="obj-216")
+usable = obj("expr ($i1 != $i2) && ($i1 > 0)", 2, 1, oid="obj-217")
+keep, again = obj("gate", 2, 1, oid="obj-218"), obj("prepend id", 1, 1, oid="obj-219")
+wire(start, 3, m_main); wire(start, 2, m_first); wire(m_main, 0, main); wire(m_first, 0, first)
+wire(main, 1, main_id); wire(main_id, 0, usable, 1); wire(first, 0, newtrack)
+wire(track, 1, sel_id); wire(sel_id, 0, split); wire(split, 1, usable); wire(usable, 0, keep, 0)
+wire(split, 0, keep, 1); wire(keep, 0, again); wire(again, 0, newtrack)
 
 name_obs, name_set = obj("live.observer name", 2, 2), obj("prepend set", 1, 1)
 name_lbl = label("no track", (10, 112, 72, 34), WHITE, 11.)
-label("SELECTED TRACK", (10, 97, 74, 16), DIM, 8.)
+label("ACTS ON TRACK", (10, 97, 74, 16), DIM, 8.)
 wire(newtrack, 0, name_obs, 1); wire(name_obs, 0, name_set); wire(name_set, 0, name_lbl)
 
 

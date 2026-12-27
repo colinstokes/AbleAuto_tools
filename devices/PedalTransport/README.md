@@ -23,7 +23,7 @@ The strip under each button shows Live's real state, including changes made with
 ## Notes
 
 - Set these switches to send **Notes**, not CCs. A CC that sends 127 on press and 0 on release would act twice.
-- Solo, Arm and Mute follow the selected track. They do nothing while Main is selected, and Arm does nothing on tracks that can't be armed.
+- Solo, Arm and Mute follow the selected track. The device shows that track's name. If Main is selected, they keep acting on the last other track, or on the first track if none has been selected yet. Arm does nothing on tracks that can't be armed.
 - Solo doesn't clear other solos.
 - Don't map one switch to both this and another play/stop device. The two would cancel out.
 - Live may record mapped button changes in its undo history, so undo could replay a press. No problem was reported in the first test.

@@ -21,4 +21,4 @@ Early builds left `osascript` helpers running at 100% CPU after Live closed. The
 
 A frozen `.amxd` carries its own copy of the script, so replacing the `.js` file does not fix it. Replace the `.amxd` as well.
 
-The fix was tested by running the KeyPedal helper outside Live. It has not yet been tested inside Live.
+ModKeys was tested in Live 12.4.17 on 2026-12-27: its helper stayed idle while Live was open and exited when Live quit. KeyPedal has only been tested by running its helper outside Live.
